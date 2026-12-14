@@ -1,0 +1,132 @@
+/* GlowBook — Dark Glow theme (shared by every page).
+   To switch back to the light look, remove the <link rel="stylesheet" href="glow.css"> line from a page. */
+:root{
+  color-scheme:dark;
+  --pink:#EE97AE;
+  --pink-soft:#F7BFCE;
+  --pink-deep:#FF9DB9;           /* lighter so text stays readable on dark */
+  --ink:#F6E9EE;
+  --ink-dim:#BBA0AB;
+  --line:rgba(255,160,190,.20);
+  --card-bg:rgba(30,17,26,.80);
+  --cream:rgba(255,255,255,.06);
+  --glow:0 0 22px rgba(238,151,174,.50);
+  --glow-soft:0 0 34px rgba(238,151,174,.16);
+}
+html{background:#12080d}
+body{color:var(--ink)}
+/* dark veil + soft pink light pools over the photo */
+body::before{
+  background:
+    radial-gradient(55% 45% at 12% 0%, rgba(238,151,174,.30), transparent 65%),
+    radial-gradient(45% 40% at 95% 100%, rgba(196,101,126,.28), transparent 65%),
+    rgba(14,6,11,.72) !important;
+}
+::selection{background:rgba(238,151,174,.4)}
+*{scrollbar-color:#6a3a4c #1b0f16}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card-bg) !important;
+  border:1px solid rgba(255,160,190,.22) !important;
+  box-shadow:0 14px 50px rgba(0,0,0,.55), var(--glow-soft) !important;
+}
+.card:hover{box-shadow:0 18px 60px rgba(0,0,0,.6), 0 0 46px rgba(238,151,174,.26) !important}
+.header{background:var(--card-bg) !important;border:1px solid rgba(255,160,190,.22) !important;box-shadow:0 10px 40px rgba(0,0,0,.5), var(--glow-soft) !important}
+.card h2,.user-name,.card h3{color:var(--ink) !important}
+.card p,.stat-label{color:var(--ink-dim)}
+
+/* inner tiles */
+.stat-item,.service-card,.sc,.ac,.staff-req,.appt,.stat{
+  background:rgba(255,255,255,.055) !important;
+  border:1px solid rgba(255,160,190,.26) !important;
+  color:var(--ink);
+}
+.stat-item:hover,.service-card:hover,.sc:hover,.ac:hover,.appt:hover{
+  border-color:rgba(255,160,190,.6) !important;
+  box-shadow:0 0 28px rgba(238,151,174,.28) !important;
+}
+.staff-req{border-style:dashed !important}
+.sc-stats div,.ac-cust{background:rgba(238,151,174,.10) !important;color:var(--ink)}
+.sc-gender,.badge{background:rgba(238,151,174,.18) !important;color:#FFC0D2 !important}
+.ac-top strong,.ac-line b,.ac-cust b,.sc-name{color:var(--ink)}
+
+/* numbers & prices glow */
+.stat-number{color:#FFB0C6 !important;text-shadow:0 0 18px rgba(238,151,174,.65)}
+.service-card .price{text-shadow:0 0 14px rgba(238,151,174,.55)}
+.m-total strong{text-shadow:0 0 16px rgba(238,151,174,.6)}
+body:has(.staff-actions) .stat-number{color:#B5E0BF !important;text-shadow:0 0 18px rgba(127,174,137,.7)}
+body:has(.staff-actions) .avatar,.avatar{box-shadow:0 0 22px rgba(238,151,174,.55)}
+body:has(.staff-actions) .avatar{box-shadow:0 0 22px rgba(127,174,137,.6)}
+body:has(.staff-actions) .badge{background:rgba(127,174,137,.22) !important;color:#BFE6C8 !important}
+body:has(.admin-actions) .stat-number{color:#F0BDE0 !important;text-shadow:0 0 18px rgba(185,140,168,.75)}
+body:has(.admin-actions) .badge{background:rgba(185,140,168,.25) !important;color:#F0C8E3 !important}
+.mark-glyph{box-shadow:0 0 34px rgba(238,151,174,.8) !important}
+.mark-glyph:hover{box-shadow:0 0 52px rgba(238,151,174,.95) !important}
+h1{text-shadow:0 0 24px rgba(238,151,174,.55),0 2px 12px rgba(0,0,0,.5) !important}
+
+/* ---------- buttons ---------- */
+.book-btn,button.submit,.m-confirm,.btn.warn,.tab.on,.seg button.on,.addon.on,.action-btn{
+  box-shadow:var(--glow);
+}
+.book-btn:hover,button.submit:hover,.m-confirm:hover{box-shadow:0 0 34px rgba(238,151,174,.8) !important}
+.btn.accept{background:#86B88F;color:#10261a;box-shadow:0 0 18px rgba(127,174,137,.5)}
+.btn.accept:hover{background:#97c8a0}
+.btn.decline,.btn.ghost,.hist-btn,.cancel-btn,.logout-btn,.email-display,.tab,.addon,.seg button,.staff-opt,.choice .opt{
+  background:rgba(255,255,255,.06) !important;color:var(--ink) !important;border:1.5px solid rgba(255,160,190,.28) !important;
+}
+.btn.decline,.cancel-btn{color:#FFA9C0 !important;border-color:#E88FA6 !important}
+.btn.decline:hover,.cancel-btn:hover{background:#E88FA6 !important;color:#2b0f18 !important;box-shadow:var(--glow)}
+.btn.ghost:hover,.hist-btn:hover,.logout-btn:hover,.tab:hover,.addon:hover,.seg button:hover,.staff-opt:hover{border-color:var(--pink) !important;background:rgba(238,151,174,.14) !important;box-shadow:0 0 18px rgba(238,151,174,.3)}
+.tab.on,.seg button.on,.addon.on{background:linear-gradient(135deg,var(--pink-soft),var(--pink)) !important;color:#3a1522 !important;border-color:transparent !important}
+.tab span{background:rgba(255,255,255,.12) !important;color:inherit}
+.tab.on span{background:rgba(58,21,34,.18) !important}
+.addon small{color:var(--ink-dim)}.addon.on small{color:#3a1522}
+.staff-opt.on,.choice .opt:has(input:checked){background:rgba(238,151,174,.16) !important;border-color:var(--pink) !important;box-shadow:0 0 22px rgba(238,151,174,.35) !important}
+.btn.warn{background:#E8B64A;color:#2b1d05}
+
+/* ---------- status pills / chips / notices ---------- */
+.pill{color:#2b1620}
+.pill.pending{box-shadow:0 0 14px rgba(232,182,74,.5)}.pill.confirmed{box-shadow:0 0 14px rgba(127,174,137,.55)}
+.pill.completed{box-shadow:0 0 14px rgba(106,154,209,.55)}.pill.cancelled{box-shadow:0 0 14px rgba(232,143,166,.55)}
+.chip.unpaid{background:rgba(232,143,166,.18);color:#FFB3C6}.chip.for_verification{background:rgba(232,182,74,.18);color:#F2CF7C}.chip.paid{background:rgba(127,174,137,.2);color:#B5E0BF}
+.ac-note,.ac-warn,.staff-note,.m-note{background:rgba(232,182,74,.12) !important;color:#F2D58A !important}
+.m-note{background:rgba(238,151,174,.12) !important;color:var(--ink-dim) !important}
+.ac-reason,.m-empty,.error-msg{background:rgba(232,143,166,.14) !important;color:#FFB3C6 !important}
+.ac-free{color:#8fd6a4}
+.empty,.no-appointments{color:var(--ink-dim)}
+
+/* ---------- forms ---------- */
+label,.m-label{color:#E9D5DC !important}
+input,select,textarea,.tools select,.modal input[type=date],.modal select,.modal textarea,.modal input[type=text]{
+  background:rgba(255,255,255,.07) !important;color:var(--ink) !important;border:1.5px solid rgba(255,160,190,.28) !important;
+}
+input::placeholder,textarea::placeholder{color:#a58a95 !important}
+input:focus,select:focus,textarea:focus,.modal input:focus,.modal select:focus,.modal textarea:focus{
+  background:rgba(255,255,255,.10) !important;border-color:var(--pink) !important;box-shadow:0 0 0 4px rgba(238,151,174,.18),0 0 22px rgba(238,151,174,.35) !important;
+}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{
+  -webkit-box-shadow:0 0 0 30px #2a1822 inset !important;-webkit-text-fill-color:#F6E9EE !important;caret-color:#fff;
+}
+select option{background:#24141d;color:#F6E9EE}
+.password-hint,.m-sub,.appt-meta{color:var(--ink-dim) !important}
+.signin,.signup{color:var(--ink-dim) !important}
+.signin a,.signup a,.error-msg a{color:#FFA9C0 !important}
+.back-link{color:#d9bcc6 !important}.back-link:hover{color:#fff !important}
+
+/* ---------- booking modal ---------- */
+.modal-back{background:rgba(8,3,6,.72) !important}
+.modal{background:#1d111a !important;color:var(--ink) !important;border:1px solid rgba(255,160,190,.28);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(238,151,174,.22) !important}
+.modal h3{color:var(--ink)}.m-close{color:var(--ink-dim)}
+.m-total{border-top-color:rgba(255,160,190,.25) !important;color:var(--ink)}
+.m-confirm:disabled{box-shadow:none !important}
+
+/* ---------- SweetAlert popups ---------- */
+.swal2-popup{background:#1d111a !important;color:var(--ink) !important;border:1px solid rgba(255,160,190,.28);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(238,151,174,.25) !important}
+.swal2-title,.swal2-html-container{color:var(--ink) !important}
+.swal2-html-container [style*="color"]{color:var(--ink-dim) !important}
+.swal2-html-container [style*="border-bottom"]{border-color:rgba(255,160,190,.2) !important}
+.swal2-input,.swal2-textarea,.swal2-select{background:rgba(255,255,255,.07) !important;color:var(--ink) !important;border:1.5px solid rgba(255,160,190,.28) !important}
+.swal2-confirm{box-shadow:var(--glow) !important;color:#3a1522 !important}
+.swal2-cancel{background:rgba(255,255,255,.08) !important;color:var(--ink) !important}
+.swal2-validation-message{background:rgba(232,143,166,.15) !important;color:#FFB3C6 !important}
